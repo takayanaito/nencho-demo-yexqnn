@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>取扱説明書｜年末調整かんたん入力（デモ）</title>
+<style>
+  :root { --band: #1a3a6c; --primary: #0b5cad; --text: #1f2328; --sub: #545b64; --line: #c8d0da; --th: #eaf2fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); background: #fff; font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; font-size: 16px; line-height: 1.8; }
+  header { background: var(--band); color: #fff; padding: 28px 24px; }
+  header .in, main { max-width: 860px; margin: 0 auto; }
+  header p { margin: 0; color: #c9d6ea; font-size: 14px; }
+  header h1 { margin: 4px 0 0; font-size: 28px; line-height: 1.4; }
+  main { padding: 8px 24px 80px; }
+  h2 { margin: 56px 0 12px; font-size: 24px; line-height: 1.4; color: var(--band); }
+  h3 { margin: 36px 0 8px; font-size: 19px; line-height: 1.5; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 1.5em; }
+  li { margin: 4px 0; }
+  a { color: var(--primary); word-break: break-all; }
+  b.btn { font-weight: 700; color: var(--band); white-space: nowrap; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; line-height: 1.6; }
+  th { background: var(--th); font-weight: 700; white-space: nowrap; }
+  figure { margin: 16px 0 8px; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  figcaption { margin-top: 6px; font-size: 14px; color: var(--sub); }
+  .note { margin: 12px 0; padding: 10px 14px; border-left: 4px solid var(--primary); background: #f4f8fd; }
+  .toc { margin: 24px 0 0; padding: 0; list-style: none; }
+  .toc li { margin: 2px 0; }
+  .small { font-size: 14px; color: var(--sub); }
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  @media print {
+    body { font-size: 10pt; line-height: 1.6; }
+    header { background: #fff; color: var(--text); padding: 0 0 6px; border-bottom: 2px solid var(--band); }
+    header p { color: var(--sub); font-size: 9pt; }
+    header h1 { font-size: 20pt; }
+    main { padding: 0; max-width: none; }
+    h2 { margin: 22px 0 6px; font-size: 15pt; break-after: avoid; }
+    h2.pb { break-before: page; margin-top: 0; }
+    h3 { margin: 16px 0 4px; font-size: 12pt; break-after: avoid; }
+    table { font-size: 9pt; margin: 6px 0; }
+    th, td { padding: 4px 7px; line-height: 1.5; }
+    figure { margin: 8px 0 4px; break-inside: avoid; }
+    figure img { width: auto; max-width: 100%; max-height: 122mm; margin: 0 auto; }
+    figcaption { font-size: 8.5pt; text-align: center; }
+    table, .note, li { break-inside: avoid; }
+    .toc { columns: 2; margin-top: 10px; }
+    a { color: var(--text); text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <p>年末調整かんたん入力（デモ）令和8年分</p>
+  <h1>取扱説明書</h1>
+</div></header>
+<main>
+
+<ul class="toc">
+  <li><a href="#s0">1. このデモについて</a></li>
+  <li><a href="#s1">2. 社員向けアプリの使い方</a></li>
+  <li><a href="#s2">3. 管理画面の見方</a></li>
+  <li><a href="#s3">4. 事務所の画面</a></li>
+  <li><a href="#s4">5. 会社の経理の画面</a></li>
+  <li><a href="#s5">6. 1人の流れを通して見る手順</a></li>
+  <li><a href="#s6">7. 状態の言葉の意味</a></li>
+  <li><a href="#s7">8. デモでの注意</a></li>
+</ul>
+
+<h2 id="s0" class="first">1. このデモについて</h2>
+<p>画面は2つあります。どちらもブラウザで開くだけで使えます。インストールやログインは要りません。</p>
+<table>
+  <tr><th>画面</th><th>だれが使うか</th><th>開く場所</th></tr>
+  <tr><td>社員向けアプリ</td><td>社員（年末調整の申告書を出す人）</td><td><a href="https://takayanaito.github.io/nencho-demo-yexqnn/">https://takayanaito.github.io/nencho-demo-yexqnn/</a></td></tr>
+  <tr><td>管理画面</td><td>会計事務所の方、会社の経理の方</td><td><a href="https://takayanaito.github.io/nencho-demo-yexqnn/kanri-demo.html">https://takayanaito.github.io/nencho-demo-yexqnn/kanri-demo.html</a></td></tr>
+</table>
+<ul>
+  <li>入っているのは、すべて架空の見本のデータです。</li>
+  <li>入れた内容や押した操作は、見ている人のブラウザの中にだけ残ります。外へは送られません。</li>
+  <li>2つの画面は、いまは別々に動きます。社員向けアプリで入れた内容が、管理画面に出てくるわけではありません。</li>
+  <li>パソコンのChromeで見ることをおすすめします。</li>
+</ul>
+
+<h2 id="s1" class="pb">2. 社員向けアプリの使い方</h2>
+<p>質問に答えていくと、申告書3枚（扶養控除等申告書、基礎控除・配偶者控除等の申告書、保険料控除申告書）ができあがります。</p>
+
+<h3>はじめの画面</h3>
+<figure><img src="img/01_hajime.jpg" alt="はじめの画面"><figcaption>はじめの画面。まん中の青いボタンから始めます。</figcaption></figure>
+<table>
+  <tr><th>ボタン</th><th>押すとどうなるか</th></tr>
+  <tr><td><b class="btn">はじめる</b>／<b class="btn">続きから</b></td><td>質問が始まります。途中まで答えてあるときは「続きから」と出て、止めた所から再開します。</td></tr>
+  <tr><td><b class="btn">見本を入れる</b></td><td>見本の答えが全部入り、「答えの確認」の画面になります。できあがりを早く見たいときに使います。</td></tr>
+  <tr><td><b class="btn">最初からやり直す</b></td><td>入れた答えを消して、最初に戻します。</td></tr>
+  <tr><td><b class="btn">会社の情報を入れる（担当の人）</b></td><td>申告書の会社の欄に入る、会社名や所在地を入れます。</td></tr>
+</table>
+<div class="note">いちばん早い見方：<b class="btn">見本を入れる</b> → <b class="btn">この内容で結果を見る</b> の2回で、できあがった申告書まで進めます。</div>
+
+<h3>質問の画面</h3>
+<figure><img src="img/02_shitsumon.jpg" alt="質問の画面"><figcaption>質問は1つずつ出ます。</figcaption></figure>
+<ul>
+  <li>左の「質問の並び」で、いまどのあたりかが分かります。</li>
+  <li>答えによって次の質問が変わります。関係のない質問は出ません。</li>
+  <li>迷ったときは、質問の下の<b class="btn">これは何？</b>を押すと説明が出ます。</li>
+  <li><b class="btn">次へ</b>で進み、<b class="btn">戻る</b>で1つ前に戻ります。</li>
+  <li>金額を入れると、その場で計算の結果（例：給与所得）が下に出ます。</li>
+</ul>
+
+<h3>答えの確認</h3>
+<figure><img src="img/03_kakunin.jpg" alt="答えの確認の画面"><figcaption>入れた答えの一覧。</figcaption></figure>
+<ul>
+  <li>入れた答えが、まとまりごとに並びます。</li>
+  <li>直したい所は、右の<b class="btn">直す</b>を押すと、その質問に戻れます。</li>
+  <li>よければ、いちばん下の<b class="btn">この内容で結果を見る</b>を押します。</li>
+</ul>
+
+<h3>結果</h3>
+<figure><img src="img/04_kekka.jpg" alt="結果の画面"><figcaption>左が判定のまとめ、右が紙のプレビュー。</figcaption></figure>
+<table>
+  <tr><th>場所</th><th>見られるもの</th></tr>
+  <tr><td>判定のまとめ</td><td>基礎控除、配偶者、家族1人ずつの区分と金額。なぜその区分になったかの理由も出ます。</td></tr>
+  <tr><td>紙のプレビュー</td><td>答えが申告書の欄に入った状態。下へ送ると3枚続けて見られます。紙を押すと拡大します。</td></tr>
+  <tr><td>会社に出す物</td><td>保険料の証明書など、紙と一緒に出す物の一覧。</td></tr>
+  <tr><td><b class="btn">印刷・PDFにする</b></td><td>申告書を印刷、またはPDFにします。</td></tr>
+</table>
+
+<h2 id="s2" class="pb">3. 管理画面の見方</h2>
+<p>会計事務所と会社の経理が、提出の進み具合を見て、申告を確かめる画面です。</p>
+<figure><img src="img/11_kaisha_ichiran.jpg" alt="管理画面（会社の一覧）"><figcaption>管理画面。開くと、事務所の管理者の「会社の一覧」が出ます。</figcaption></figure>
+<p>見る場所は3つです。</p>
+<table>
+  <tr><th>場所</th><th>役わり</th></tr>
+  <tr><td>いちばん上の「いまの立場」</td><td>だれの目線で見るかを選びます。変えると、見える画面と押せるボタンが切り替わります。</td></tr>
+  <tr><td>その下のタブ</td><td>見る画面を選びます（会社の一覧、操作の記録 など）。</td></tr>
+  <tr><td>まん中の表</td><td>青い文字（会社名や氏名）を押すと、その中身に入れます。</td></tr>
+</table>
+
+<h3>立場ごとに見える画面</h3>
+<table>
+  <tr><th>立場</th><th>見える範囲</th><th>タブ</th></tr>
+  <tr><td>事務所の管理者</td><td>全部の会社</td><td>会社の一覧／操作の記録／会社の登録／職員の管理／年度</td></tr>
+  <tr><td>事務所の職員</td><td>自分が主担当か副担当の会社だけ</td><td>会社の一覧／操作の記録（会社の登録と職員の管理は見られません）</td></tr>
+  <tr><td>会社の経理</td><td>自分の会社の社員だけ</td><td>提出の状況／社員台帳／招待／事務所からの差し戻し</td></tr>
+</table>
+<div class="note">右上の<b class="btn">デモを最初の状態に戻す</b>を2回押すと、いつでも最初の状態に戻せます。何を押しても大丈夫です。</div>
+
+<h2 id="s3" class="pb">4. 事務所の画面</h2>
+
+<h3>会社の一覧</h3>
+<ul>
+  <li>顧問先（見本で200社）の、社員数・担当・締切・提出率・状態ごとの人数が1行ずつ並びます。</li>
+  <li>上の欄で、会社名や会社番号で探す、担当で絞る、遅れている会社だけにする、ができます。</li>
+  <li>会社名を押すと、その会社の詳細に入ります。</li>
+  <li>社員の中身まで作ってあるのは一部の会社です。見るときは、会社番号 <b>1023</b> がおすすめです（全部の状態の社員がそろっています）。</li>
+</ul>
+
+<h3>会社の詳細</h3>
+<figure><img src="img/12_kaisha_shosai.jpg" alt="会社の詳細"><figcaption>会社番号1023の詳細。</figcaption></figure>
+<table>
+  <tr><th>場所</th><th>できること</th></tr>
+  <tr><td>担当を替える</td><td>主担当と副担当の職員を選び直します（事務所の管理者だけ）。</td></tr>
+  <tr><td>状態別の人数</td><td>状態ごとの人数。数字を押すと、その状態の人だけに絞れます。</td></tr>
+  <tr><td><b class="btn">確定した分をまとめてPDFにする</b></td><td>確定の人を「出力済み」にします。</td></tr>
+  <tr><td><b class="btn">全員の一覧をCSVで出す</b>／<b class="btn">まだの人だけCSVで出す</b></td><td>社員番号つきの一覧を、表のファイルで書き出します。</td></tr>
+  <tr><td>社員の一覧</td><td>氏名を押すと、その人の申告の確認に入ります。</td></tr>
+</table>
+
+<h3>申告の確認</h3>
+<figure><img src="img/13_shinkoku.jpg" alt="申告の確認"><figcaption>1人の申告の中身。左が入れた内容、右が紙のプレビュー。</figcaption></figure>
+<table>
+  <tr><th>ボタン</th><th>押すとどうなるか</th></tr>
+  <tr><td><b class="btn">確定する</b></td><td>この申告を確定にします。2回押す形です。</td></tr>
+  <tr><td><b class="btn">経理へ差し戻す</b></td><td>直してほしい項目と理由を書いて、会社の経理へ戻します。事務所から社員へ直接は戻せません。</td></tr>
+  <tr><td><b class="btn">代わりに直す</b></td><td>事務所が理由を書いて直します。新しい版ができ、「事務所が直した」の印が付きます。</td></tr>
+  <tr><td><b class="btn">確定を取り消す</b></td><td>確定した申告を、確定の前に戻します。</td></tr>
+  <tr><td><b class="btn">番号を全部見る</b></td><td>マイナンバーを見る操作です。見たことが操作の記録に残ります。見てよい人だけが押せます。</td></tr>
+</table>
+<ul>
+  <li>黄色の帯は「注意の印」です（例：去年と家族が変わった、控除の境目に近い）。確かめる所を先に教えてくれます。</li>
+</ul>
+
+<h3>操作の記録</h3>
+<figure><img src="img/14_kiroku.jpg" alt="操作の記録"><figcaption>だれが・いつ・何をしたか。</figcaption></figure>
+<ul>
+  <li>確定、差し戻し、代わりに直した、番号を見た、CSVを出した、などが1行ずつ残ります。</li>
+  <li>デモの中で押した操作も、その場でいちばん上に足されます。</li>
+  <li>上の欄で、会社・人・種類で絞れます。</li>
+</ul>
+
+<h3>会社の登録・職員の管理・年度</h3>
+<table>
+  <tr><th>タブ</th><th>できること</th></tr>
+  <tr><td>会社の登録</td><td>顧問先を1社ずつ登録する、または表でまとめて登録します。会社番号、会社名、締切、主担当、副担当、経理の担当者を入れます。</td></tr>
+  <tr><td>職員の管理</td><td>職員ごとの担当の会社数、番号を見てよいかの設定、担当をまとめて別の職員へ移す操作。</td></tr>
+  <tr><td>年度</td><td>見る年度を切り替えます。</td></tr>
+</table>
+
+<h2 id="s4" class="pb">5. 会社の経理の画面</h2>
+<p>「いまの立場」を「会社の経理」にすると、この画面になります。</p>
+
+<h3>提出の状況</h3>
+<figure><img src="img/21_teishutsu.jpg" alt="提出の状況"><figcaption>何人出していて、だれがまだかが分かります。</figcaption></figure>
+<table>
+  <tr><th>場所</th><th>できること</th></tr>
+  <tr><td>だれが出していないか</td><td>対象の人数、提出した人、まだの人、提出の割合。その下に、まだの人の一覧が出ます。</td></tr>
+  <tr><td><b class="btn">まだの人に催促を送る</b></td><td>招待したあとで、まだ出していない人にまとめて催促します。2回押す形です。1人ずつ送るボタンも各行にあります。</td></tr>
+  <tr><td><b class="btn">全員の一覧をCSVで出す</b>／<b class="btn">まだの人だけCSVで出す</b></td><td>社員番号・氏名・状態・提出したか・催促の回数を、1人1行の表で書き出します。給与ソフトや名簿と、社員番号で突き合わせられます。</td></tr>
+  <tr><td>全員の一覧</td><td>氏名を押すと、その人の申告を確かめられます。よければ<b class="btn">事務所へ送る</b>を押します。</td></tr>
+</table>
+
+<h3>社員台帳</h3>
+<figure><img src="img/22_daicho.jpg" alt="社員台帳"><figcaption>社員を足す画面。</figcaption></figure>
+<ul>
+  <li>「1人追加する」：社員番号、氏名、生年月日を入れて<b class="btn">追加する</b>。</li>
+  <li>「表でまとめて入れる」：給与ソフトや名簿の表を貼り、<b class="btn">中身を確かめる</b>を押します。1行ずつ「入れられる／入れられない」と理由が出るので、よければ台帳に入れます。</li>
+  <li>退職した人には<b class="btn">退職の印を付ける</b>を押します。</li>
+</ul>
+
+<h3>招待・事務所からの差し戻し</h3>
+<table>
+  <tr><th>タブ</th><th>できること</th></tr>
+  <tr><td>招待</td><td>社員に配るリンクを出します。出すと、その人は「未配布」から「配布済み」になります。</td></tr>
+  <tr><td>事務所からの差し戻し</td><td>事務所から戻ってきた申告の一覧。理由を見て、社員へ回す、または経理が確かめて事務所へ送り直します。</td></tr>
+</table>
+
+<h2 id="s5">6. 1人の流れを通して見る手順</h2>
+<p>社員が出してから事務所が確定するまでを、順に試せます。5分ほどです。</p>
+<ol>
+  <li>管理画面を開き、「いまの立場」を<b>会社の経理</b>にします。</li>
+  <li>「提出の状況」で、まだの人の一覧を見ます。</li>
+  <li>下の「全員の一覧」で、配布済みの人の行にある<b class="btn">社員が提出した（デモ）</b>を押します。その人が「提出済み」になります。</li>
+  <li>その人の氏名を押して申告を開き、<b class="btn">事務所へ送る</b>を2回押します。「経理確認済み」になります。</li>
+  <li>「いまの立場」を<b>事務所の管理者</b>にします。</li>
+  <li>「会社の一覧」で会社番号1023の会社名を押し、同じ人の氏名を押します。</li>
+  <li><b class="btn">確定する</b>を2回押します。「確定」になります。</li>
+  <li>会社の詳細に戻り、<b class="btn">確定した分をまとめてPDFにする</b>を押します。「出力済み」になります。</li>
+  <li>「操作の記録」のタブを開くと、ここまでの操作が上から順に残っています。</li>
+</ol>
+<p class="small"><b>社員が提出した（デモ）</b>は、デモで流れを見せるためのボタンです。本番では、社員が社員向けアプリから提出します。</p>
+
+<h2 id="s6">7. 状態の言葉の意味</h2>
+<table>
+  <tr><th>状態</th><th>意味</th></tr>
+  <tr><td>未配布</td><td>台帳に入っているが、まだ招待のリンクを出していない。</td></tr>
+  <tr><td>配布済み</td><td>招待のリンクを出した。社員はまだ始めていない。</td></tr>
+  <tr><td>入力中</td><td>社員が答えを入れている途中。</td></tr>
+  <tr><td>提出済み</td><td>社員が提出した。会社の経理の確認を待っている。</td></tr>
+  <tr><td>社員へ差し戻し</td><td>会社の経理が、社員に直しを頼んだ。出し直しを待っている。</td></tr>
+  <tr><td>経理確認済み</td><td>会社の経理が確かめて、事務所へ送った。事務所の確認を待っている。</td></tr>
+  <tr><td>経理へ差し戻し</td><td>事務所が、会社の経理に直しを頼んだ。</td></tr>
+  <tr><td>確定</td><td>事務所が確かめて、確定にした。</td></tr>
+  <tr><td>出力済み</td><td>確定した申告を、PDFにまとめて出した。</td></tr>
+  <tr><td>対象外</td><td>年末調整の対象にならない人。提出の人数には数えない。</td></tr>
+</table>
+<p>流れは、未配布 → 配布済み → 入力中 → 提出済み → 経理確認済み → 確定 → 出力済み、の順です。差し戻しは、事務所 → 会社の経理 → 社員の順にだけ戻せます。</p>
+
+<h2 id="s7">8. デモでの注意</h2>
+<ul>
+  <li>催促は「送った形」になるだけで、実際には送られません。回数と日時だけが残ります。</li>
+  <li>「まとめてPDFにする」は状態が「出力済み」になるだけで、PDFのファイルは出ません。</li>
+  <li>管理画面の紙のプレビューは、全員に同じ見本の絵が出ます。その人の内容ではありません。</li>
+  <li>マイナンバーは下4けたの見本だけです。12けたは、どこにも出ません。</li>
+  <li>確定や送信など大事な操作は、押し間違いを防ぐために2回押す形にしてあります。</li>
+  <li>画面がおかしくなったら、<b class="btn">デモを最初の状態に戻す</b>（管理画面）、<b class="btn">最初からやり直す</b>（社員向けアプリ）で戻せます。</li>
+  <li>税額そのものの計算はしません（申告書を作る所までです）。</li>
+</ul>
+
+</main>
+</body>
+</html>
