@@ -185,3 +185,25 @@ input.inp.w-full { width: 100%; }
 }
 
 .csv { margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--c-line); background: #f8f9fb; font-family: ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.6; overflow-x: auto; white-space: pre; }
+
+/* ---- 招待：配布用の紙（切り取り線で分ける） ---- */
+.kami { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; border-top: 1px dashed #7d8794; border-left: 1px dashed #7d8794; }
+.kami-1 { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; padding: 16px 18px 14px; border-right: 1px dashed #7d8794; border-bottom: 1px dashed #7d8794; break-inside: avoid; page-break-inside: avoid; }
+.kami-1 p { margin: 0; }
+.kami-co { font-size: 13px; color: var(--c-sub); }
+.kami-t { font-size: 17px; font-weight: bold; margin-top: 2px !important; }
+.kami-t span { font-size: 13px; font-weight: normal; margin-left: 8px; }
+.kami-n { font-size: 20px; font-weight: bold; margin: 8px 0 6px !important; }
+.kami-ol { margin: 0; padding-left: 1.4em; font-size: 14px; line-height: 1.7; }
+.kami-d { font-size: 15px; font-weight: bold; margin-top: 6px !important; }
+.kami-qr { align-self: center; line-height: 0; }
+.kami-qr svg { width: 132px; height: 132px; }
+.kami-l { grid-column: 1 / -1; font-size: 11.5px; line-height: 1.6; color: var(--c-sub); word-break: break-all; }
+@media (max-width: 760px) { .kami { grid-template-columns: 1fr; } }
+@media print {
+  @page { size: A4; margin: 10mm; }
+  .demo, .band, .tabs, .noprint, .res[role="status"] { display: none !important; }
+  .wrap { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  .kami { margin-top: 0; grid-template-columns: 1fr 1fr; }
+  .kami-co, .kami-l { color: #000; }
+}

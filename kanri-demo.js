@@ -726,6 +726,7 @@
         '<button type="button" class="btn btn-sub" data-act="tanto-save">この担当にする</button></div><p class="err" id="t-err" role="alert"></p>' +
         '<p class="small">主担当と副担当の職員が、この会社を見られます。替えたことは操作の記録に残ります。担当を替えられるのは事務所の管理者だけです。</p>';
     }
+    h += keiriInviteBlock(c);
     h += '<h2>状態別の人数</h2>' + countsTable(s.k, c.detail && c.emps.length ? 'filter-st' : '');
     if (c.detail && !c.emps.length) return h + box('まだ社員が入っていません。経理の担当者が招待を受けて入り、社員台帳に社員を入れると、ここに出ます。', true);
     h += '<p class="small">状態の流れ：未配布 → 配布済み → 入力中 → 提出済み →（経理）経理確認済み か 社員へ差し戻し →（事務所）確定 か 経理へ差し戻し → 確定 → 出力済み。事務所から社員へ直接は戻せません。</p>';
@@ -1093,7 +1094,8 @@
   }
   function pgKShotai() {
     var c = co(KEIRI_CID);
-    var h = '<h1>招待　' + esc(cname(c)) + '</h1><p class="small">社員ごとに招待リンクを出します。リンクは見本の文字列で、このデモでは使えません。出すと、未配布の人は「配布済み」になります。</p>';
+    var h = '<h1>招待　' + esc(cname(c)) + '</h1><p class="small">社員ごとに招待リンクを出します。リンクは見本の文字列で、このデモでは使えません。出すと、未配布の人は「配布済み」になります。メールアドレスのない人には、下の「配布用の紙」を刷って渡せます。</p>';
+    h += shotaiOps(c);
     h += '<div class="tw"><table class="t"><thead><tr><th>社員番号</th><th>氏名</th><th>状態</th><th>招待リンク</th><th>操作</th></tr></thead><tbody>' +
       c.emps.map(function (e) {
         var btn;
@@ -1102,9 +1104,68 @@
         else if (e.st === 'mihaifu') btn = '<button type="button" class="btn btn-main xs" data-act="k-invite" data-arg="' + e.no + '">招待リンクを出す</button>';
         else if (['haifu', 'nyuryoku', 'shainmodoshi'].indexOf(e.st) >= 0) btn = '<button type="button" class="btn btn-sub xs" data-act="k-invite" data-arg="' + e.no + '">出し直す</button>';
         else btn = '<button type="button" class="btn btn-sub xs" disabled>出し直す</button><p class="why">提出済みのため要りません</p>';
-        var link = e.link ? '<input class="inp link" readonly value="' + esc(e.link) + '" aria-label="' + esc(e.name) + 'の招待リンク（見本）">' : (e.st === 'mihaifu' ? 'まだ出していません' : '<span class="small">出してあります（見本のため表示なし）</span>');
+        var lk = linkOf(c, e);
+        var link = lk ? '<input class="inp link" readonly value="' + esc(lk) + '" aria-label="' + esc(e.name) + 'の招待リンク（見本）">' : (e.st === 'mihaifu' ? 'まだ出していません' : '<span class="small">提出済みのため、リンクは閉じています</span>');
         return '<tr><td class="n">' + e.no + '</td><td class="nw">' + esc(e.name) + '</td><td>' + chip(e.st) + '</td><td>' + link + '</td><td>' + btn + '</td></tr>';
       }).join('') + '</tbody></table></div>';
+    return h;
+  }
+  // ---- 招待：リンクの見本・配布用の紙 ----
+  var KAMI_ST = ['haifu', 'nyuryoku', 'shainmodoshi'];
+  function seedToken(key) {
+    var h = 2166136261, t = '', chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+    for (var i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    for (i = 0; i < 10; i++) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; t += chars.charAt((h >>> 8) % chars.length); }
+    return t;
+  }
+  // その人の招待リンク（見本）。この画面で出した物があればそれ、最初から配布済みの人は決まった見本の文字
+  function linkOf(c, e) {
+    if (e.link) return e.link;
+    if (e.zai && KAMI_ST.indexOf(e.st) >= 0) return 'https://nencho.example/s/' + c.id + '-' + e.no + '-' + seedToken(c.id + '/' + e.no);
+    return '';
+  }
+  function kamiEmps(c) { return c.emps.filter(function (e) { return e.zai && KAMI_ST.indexOf(e.st) >= 0; }); }
+  function jpDate(d) { var a = String(d || '').split('-'); return a.length === 3 ? a[0] + '年' + Number(a[1]) + '月' + Number(a[2]) + '日' : String(d || ''); }
+  function shotaiOps(c) {
+    var mi = c.emps.filter(function (e) { return e.zai && e.st === 'mihaifu'; }).length, km = kamiEmps(c).length;
+    return '<div class="ops">' +
+      '<div class="op"><button type="button" class="btn btn-main" data-act="k-invite-all"' + (mi ? '' : ' disabled') + '>まだ出していない' + mi + '人にまとめて出す</button>' + (mi ? '' : '<p class="why">全員に出してあります</p>') + '</div>' +
+      '<div class="op">' + (km ? '<a class="btn btn-sub" href="#/keiri/shotai/kami">配布用の紙を出す（' + km + '人分）</a>' : '<button type="button" class="btn btn-sub" disabled>配布用の紙を出す</button><p class="why">リンクを出した人のうち、まだ提出していない人がいません</p>') + '</div>' +
+      '</div>';
+  }
+  function pgKKami() {
+    var c = co(KEIRI_CID), list = kamiEmps(c);
+    var h = '<div class="noprint">' + crumb([['招待', '#/keiri/shotai'], ['配布用の紙']]) + '<h1>配布用の紙　' + esc(cname(c)) + '</h1>' +
+      '<p class="small">リンクを出した人のうち、まだ提出していない' + list.length + '人分です。刷って切り分け、本人に渡します。QRコードをスマホで読むと、その人だけの入力の画面が開く想定です（見本のリンクなので、このデモでは開けません）。提出した人は、この紙から外れます。</p>' +
+      '<div class="ops"><div class="op"><button type="button" class="btn btn-main" data-act="k-print"' + (list.length ? '' : ' disabled') + '>印刷する</button></div><div class="op"><a class="btn btn-sub" href="#/keiri/shotai">招待へ戻る</a></div></div></div>';
+    if (!list.length) return h + box('紙に載せる人がいません。「招待」の画面でリンクを出すと、ここに出ます。', true);
+    var qr = window.NenchoQR;
+    h += '<div class="kami">' + list.map(function (e) {
+      var lk = linkOf(c, e);
+      return '<section class="kami-1"><div>' +
+        '<p class="kami-co">' + esc(c.name) + '</p>' +
+        '<p class="kami-t">年末調整の入力のお願い<span>令和8年分</span></p>' +
+        '<p class="kami-n">' + esc(e.no) + '　' + esc(e.name) + ' 様</p>' +
+        '<ol class="kami-ol"><li>スマホのカメラで、右のQRコードを読み取る</li><li>生年月日を入れて、本人の確認をする</li><li>質問に答えて「提出」を押す</li></ol>' +
+        '<p class="kami-d">締切　' + esc(jpDate(c.deadline)) + '</p></div>' +
+        '<div class="kami-qr">' + (qr ? qr.svg(lk, 4) : '') + '</div>' +
+        '<p class="kami-l">パソコンで開くとき　' + esc(lk) + '<br>このQRコードとリンクは、あなた専用です。ほかの人に渡さないでください。（見本のため、このリンクは開けません）</p>' +
+        '</section>';
+    }).join('') + '</div>';
+    return h;
+  }
+  // ---- 事務所：経理の担当者への招待 ----
+  function keiriLinkOf(c, i) { return (c.klink && c.klink[i]) || 'https://nencho.example/k/' + c.id + '-' + i + '-' + seedToken('k/' + c.id + '/' + i); }
+  function keiriInviteBlock(c) {
+    var names = [c.keiri].concat(c.keiri2 ? [c.keiri2] : []), wait = !!c.keiriSt;
+    var h = '<h2>経理の担当者への招待</h2><div class="tw"><table class="t"><thead><tr><th>氏名</th><th>状態</th><th>招待リンク</th><th>操作</th></tr></thead><tbody>' +
+      names.map(function (nm, i) {
+        var k = String(i + 1);
+        var link = wait ? '<input class="inp link" readonly value="' + esc(keiriLinkOf(c, k)) + '" aria-label="' + esc(nm) + 'の招待リンク（見本）">' : '<span class="small">使用済みのため、リンクは閉じています</span>';
+        var btn = wait ? '<button type="button" class="btn btn-sub xs" data-act="keiri-invite" data-arg="' + k + '">出し直す</button>' : '<button type="button" class="btn btn-sub xs" disabled>出し直す</button><p class="why">すでに入っています</p>';
+        return '<tr><td class="nw">' + esc(nm) + '</td><td>' + (wait ? '招待を送った・まだ入っていない' : '入っている') + '</td><td>' + link + '</td><td>' + btn + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p class="small">会社を登録すると、経理の担当者にこのリンクがメールで届く想定です（デモでは送りません）。届いていないときは、このリンクを事務所から伝えるか、出し直します。経理の担当者はここから入り、社員台帳に社員を入れて、社員ごとの招待を出します。リンクは見本の文字列で、このデモでは使えません。</p>';
     return h;
   }
   function pgKModoshi() {
@@ -1129,7 +1190,7 @@
       if (p[0] !== 'keiri') body = deny('この画面は、会社の経理の立場では見られません。事務所の画面を見るときは、上の「いまの立場」を事務所に切り替えてください。', '#/keiri');
       else if (!p[1]) body = pgKStatus();
       else if (p[1] === 'daicho') body = pgKDaicho();
-      else if (p[1] === 'shotai') body = pgKShotai();
+      else if (p[1] === 'shotai') body = p[2] === 'kami' ? pgKKami() : pgKShotai();
       else if (p[1] === 'modoshi') body = pgKModoshi();
       else if (p[1] === 'shinkoku' && p[2]) body = pgShinkoku(KEIRI_CID, p[2], 'keiri');
       else body = notFound('この画面はありません。');
@@ -1381,6 +1442,26 @@
         ei.last = nowAt();
         addLog(first ? '招待リンクを出した' : '招待リンクを出し直した', c, ei);
         UI.msg = ei.no + '　' + ei.name + ' の招待リンクを' + (first ? '出しました。「配布済み」になりました。' : '出し直しました（前のリンクは使えなくなる想定です）。'); redraw(); return;
+      case 'k-invite-all':
+        if (S.role !== 'keiri') return;
+        k = 0;
+        c.emps.forEach(function (y) { if (y.zai && y.st === 'mihaifu') { y.link = linkFor(c, y); y.st = 'haifu'; y.last = nowAt(); k++; } });
+        if (!k) return;
+        addLog('招待リンクを出した', c, null, k + '人分');
+        UI.msg = k + '人に招待リンクを出しました。「配布済み」になりました。メールアドレスのない人には「配布用の紙」を刷って渡せます。'; redraw(); return;
+      case 'k-print':
+        if (S.role !== 'keiri') return;
+        k = kamiEmps(c).length;
+        if (!k) return;
+        addLog('配布用の紙を出した', c, null, k + '人分'); save();
+        window.print(); return;
+      case 'keiri-invite':
+        if ((S.role !== 'kanri' && S.role !== 'shokuin') || !c || !canSee(c) || !c.keiriSt) return;
+        var kn = arg === '2' ? c.keiri2 : c.keiri; if (!kn || (arg !== '1' && arg !== '2')) return;
+        if (!c.klink) c.klink = {};
+        c.klink[arg] = 'https://nencho.example/k/' + c.id + '-' + arg + '-' + linkFor(c, { no: '' }).slice(-10);
+        addLog('経理への招待リンクを出し直した', c, null, kn);
+        UI.msg = kn + ' さんへの招待リンクを出し直しました（前のリンクは使えなくなる想定です。デモでは送りません）。'; redraw(); return;
       case 'k-retire':
         if (S.role !== 'keiri') return;
         var et = empOf(c, arg); if (!et) return;
